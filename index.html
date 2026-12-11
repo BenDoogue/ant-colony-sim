@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Ant Colony · a pixel-art pheromone simulation</title>
+  <meta name="description" content="Watch a pixel-art ant colony explore a procedurally generated meadow, find food and build pheromone trails. Pan, zoom, drop food and build rocks.">
+  <meta name="theme-color" content="#211824">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <canvas id="world" aria-label="Ant colony simulation"></canvas>
+
+  <div id="hud">
+    <section class="panel stats" aria-label="Colony statistics">
+      <div class="brand"><img src="assets/favicon.png" alt="" width="20" height="20"> Ant Colony</div>
+      <dl>
+        <dt><i class="ic ic-ant sm"></i>Ants</dt><dd id="s-ants">0</dd>
+        <dt><i class="ic ic-food sm"></i>Food stored</dt><dd id="s-stored">0</dd>
+        <dt><i class="ic ic-map sm"></i>Food on map</dt><dd id="s-left">0</dd>
+        <dt>Time</dt><dd id="s-time">0:00</dd>
+        <dt>FPS</dt><dd id="s-fps">0</dd>
+        <dt>Seed</dt><dd id="s-seed" class="seed">-</dd>
+      </dl>
+      <div class="legend"><span class="sw food"></span>to food <span class="sw home"></span>to home</div>
+    </section>
+
+    <nav class="panel toolbar" aria-label="Controls">
+      <div class="group">
+        <button data-action="pause" title="Pause (Space)"><i class="ic ic-pause"></i></button>
+        <button data-action="speed" title="Simulation speed (1-4)" class="wide"><i class="ic ic-speed"></i><span id="speed-label">1x</span></button>
+        <button data-action="pher" title="Pheromone overlay (P)"><i class="ic ic-eye"></i></button>
+      </div>
+      <div class="group">
+        <button data-action="tool-pan" title="Pan / look (V)"><i class="ic ic-hand"></i></button>
+        <button data-action="tool-food" title="Drop food (F)"><i class="ic ic-food"></i></button>
+        <button data-action="tool-wall" title="Paint rocks (R)"><i class="ic ic-wall"></i></button>
+        <button data-action="tool-erase" title="Erase rocks / food (E)"><i class="ic ic-erase"></i></button>
+      </div>
+      <div class="group">
+        <button data-action="zoom-out" title="Zoom out (-)"><i class="ic ic-minus"></i></button>
+        <button data-action="fit" title="Whole map (0)"><i class="ic ic-fit"></i></button>
+        <button data-action="zoom-in" title="Zoom in (+)"><i class="ic ic-plus"></i></button>
+      </div>
+      <div class="group">
+        <button data-action="minimap" title="Minimap (M)"><i class="ic ic-map"></i></button>
+        <button data-action="reseed" title="New random map (N)"><i class="ic ic-dice"></i></button>
+        <button data-action="help" title="Help (H)"><i class="ic ic-help"></i></button>
+      </div>
+    </nav>
+
+    <div id="minimap-wrap" class="panel minimap"><canvas id="minimap" width="220" height="144" aria-label="Minimap"></canvas></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <div id="help" class="modal hidden" role="dialog" aria-label="How to play">
+    <div class="panel card">
+      <h2>How it works</h2>
+      <p>Ants leave the nest and wander on smooth, random, procedural paths. Every step they drop a little <b class="home">home</b> scent. When an ant finds food it grabs a piece and turns for home, following that home scent and laying a <b class="food">food</b> trail behind it. Other ants smell the food trail with their three antennae and follow it. The more ants that use a route, the stronger it gets, while unused trails slowly fade away.</p>
+      <h3>Controls</h3>
+      <div class="keys">
+        <span><kbd>Drag</kbd> / <kbd>WASD</kbd> / <kbd>←↑→↓</kbd></span><span>Pan the map</span>
+        <span><kbd>Wheel</kbd> / <kbd>+</kbd> <kbd>-</kbd> / pinch</span><span>Zoom in and out</span>
+        <span><kbd>0</kbd> · <kbd>C</kbd></span><span>Whole map · jump to nest</span>
+        <span><kbd>Space</kbd> · <kbd>1</kbd>-<kbd>4</kbd></span><span>Pause · speed 1x/2x/4x/8x</span>
+        <span><kbd>P</kbd></span><span>Pheromone view: both / food / home / off</span>
+        <span><kbd>F</kbd> <kbd>R</kbd> <kbd>E</kbd> <kbd>V</kbd></span><span>Food · rocks · eraser · pan tool</span>
+        <span><kbd>[</kbd> <kbd>]</kbd></span><span>Brush size</span>
+        <span><kbd>Right-drag</kbd> / <kbd>Shift</kbd>+drag</span><span>Pan while a tool is active</span>
+        <span><kbd>M</kbd> · <kbd>N</kbd> · <kbd>H</kbd></span><span>Minimap · new map · this help</span>
+      </div>
+      <p class="small">Every 6 pieces of food delivered hatches a new ant. When food runs low, fresh food appears somewhere new.</p>
+      <button data-action="close-help" class="btn">Back to the colony</button>
+    </div>
+  </div>
+
+  <div id="title" class="overlay">
+    <div class="title-card">
+      <img src="assets/title-ant.png" alt="" class="title-ant" width="176" height="176">
+      <h1>Ant Colony</h1>
+      <p class="tag">a pixel-art pheromone simulation</p>
+      <button id="start" class="btn big">Start the colony</button>
+      <p class="hint">click or press any key</p>
+    </div>
+  </div>
+
+  <div id="loading" class="overlay">Generating meadow…</div>
+</body>
+</html>

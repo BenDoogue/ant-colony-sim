@@ -1,0 +1,17 @@
+{
+  "name": "ant-colony-sim",
+  "version": "1.0.0",
+  "description": "A pixel-art ant colony simulation: procedural foraging, pheromone trails, scrollable/zoomable procedurally generated world. Static HTML5 canvas, no build step.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test tests/unit/*.test.mjs",
+    "e2e": "node tests/e2e/e2e.mjs",
+    "assets": "python3 tools/make_assets.py"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}
